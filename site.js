@@ -78,10 +78,13 @@ function stopMusic(){
   music.setAttribute('aria-pressed','false')
   music.lastChild.data=' Music off'
 }
-music.onclick=()=>{
-  if(audio) return stopMusic()
-  audio=new AudioContext()
-  audio.resume()
+async function startMusic(){
+  const ctx=audio ??= new AudioContext()
+  try { await ctx.resume() } catch { return }
+  if(ctx!==audio || ctx.state!=='running' || ctx.started) return
+  ctx.started=true
+  document.removeEventListener('click',retryMusic,true)
+  document.removeEventListener('keydown',retryMusic,true)
   music.setAttribute('aria-pressed','true')
   music.lastChild.data=' Music on'
   let t=audio.currentTime
@@ -100,4 +103,16 @@ music.onclick=()=>{
     oscillator.stop(t+.2)
     if(i===notes.length-1) oscillator.onended=()=>{if(audio===oscillator.context) stopMusic()}
   })
+}
+
+function retryMusic(event){
+  if(!music.contains(event.target)) startMusic()
+}
+if(window.AudioContext){
+  music.onclick=()=>audio?.started ? stopMusic() : startMusic()
+  document.addEventListener('click',retryMusic,true)
+  document.addEventListener('keydown',retryMusic,true)
+  startMusic()
+}else{
+  music.hidden=true
 }
