@@ -1,0 +1,58 @@
+*{box-sizing:border-box}
+body{margin:auto;color:#182344;background:radial-gradient(#ded6bd 0.8px,transparent 1px) 0 0/19px 19px,#fff9e9;font:16px Arial,sans-serif;max-width:1500px}
+header,strong,button,.row{display:flex;align-items:center;gap:10px}
+header{padding:24px 5%;justify-content:space-between}
+strong{font-size:23px;letter-spacing:-1px}
+button{background:none;border:none;color:inherit;font:bold 15px Arial;cursor:pointer;justify-content:center;padding:0;transition:transform .25s}
+button:hover{transform:translateY(-3px)}
+#music,.row button,.close{background:#fffcf2;border:2px solid;border-radius:40px;padding:0 17px;height:42px}
+#music span{font-size:21px}
+.hero{position:relative;text-align:center;padding:2% 0 6%;isolation:isolate}
+.greeting{position:relative;z-index:1;width:44%;margin:auto}
+.crown{width:14%;transform:rotate(-10deg)}
+h1{font:1000 min(8.6vw,129px)/.91 Arial,sans-serif;letter-spacing:-.079em;margin:0 0 .45em}
+em{display:inline-block;position:relative;font:bold italic 1.35em/1 Georgia,serif;color:#ef452e;transform:rotate(-5deg);letter-spacing:-.08em}
+em svg{position:absolute;width:106%;left:0;bottom:-10%}
+.primary{margin:24px auto 0;background:#304ff2;border:2px solid #182344;color:white;box-shadow:0 4px #182344;border-radius:50px;padding:16px 25px;font-size:17px}
+.print{position:absolute;top:19%;width:23%;padding:1% 1% 0;background:white;box-shadow:0 12px 24px #41260d24,0 1px 4px #41260d24;display:block;rotate:var(--angle)}
+.print:before{content:'';position:absolute;background:#faD471bb;width:48%;height:9%;left:26%;top:-4%;rotate:-4deg}
+.print img{height:auto;width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.print i{display:block;font:italic min(1.9vw,28px)/2.4 Georgia,serif}
+.left{left:5%;--angle:-10deg}
+.right{right:5%;--angle:9deg;top:16%}
+.right:before{background:#a8bfffbb;rotate:6deg}
+.print:hover{transform:scale(1.04) rotate(calc(-1 * var(--angle)))}
+.star,.heart{position:absolute;width:6%;pointer-events:none}
+.star{left:3%;top:14%;rotate:-15deg}
+.heart{right:5%;top:70%;rotate:13deg}
+.fleck{position:absolute;pointer-events:none;z-index:-1;animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 9px;rotate:23deg}}
+.album{padding:0 5% 45px}
+h2{margin:0 auto 0 0;font-size:clamp(30px,3vw,48px);letter-spacing:-.06em}
+.row button,.close{width:42px;padding:0;font-size:23px}
+#strip{display:flex;gap:16px;padding:22px 0;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+#strip button{flex:0 0 max(21%,180px);scroll-snap-align:start;display:block;overflow:hidden;border:7px solid white;box-shadow:0 3px 10px #281a1322}
+#strip img{width:100%;display:block;height:clamp(168px,16vw,240px);object-fit:cover}
+dialog{border:0;border-radius:18px;color:inherit;text-align:center;padding:38px 24px;background:#fff9ea;width:min(490px,94%);overflow-x:hidden}
+dialog::backdrop{background:#071332cf}
+.close{position:absolute;right:10px;top:10px;z-index:1}
+#wish{overflow:hidden auto}#wish p{font:19px/1.45 Georgia}
+#wish h2,#wish b{color:#d3361e}
+#viewer{width:fit-content;max-width:96%;padding:10px}
+#large{display:block;max-width:100%;max-height:73svh;margin:auto}
+#viewer .row{justify-content:space-between;margin-top:10px}
+#caption{font-weight:bold;font-size:14px}
+@media(max-width:700px){
+header{padding:16px 5%}
+.greeting{width:90%}
+h1{font-size:16vw;margin-bottom:.33em}
+.crown{width:12%}
+.hero{padding:5% 0 62%}
+.print{top:auto;bottom:9%;width:36%;padding:1.6% 1.6% 0}
+.left{left:12%}.right{right:12%;bottom:8%}
+.print i{font-size:3.3vw}
+.star,.heart{width:10%;top:auto;bottom:43%;left:6%}
+.heart{left:auto;right:6%;bottom:8%}
+.primary{font-size:15px;padding:12px 21px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
