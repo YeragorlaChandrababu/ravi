@@ -116,3 +116,53 @@ if(window.AudioContext){
 }else{
   music.hidden=true
 }
+
+if(window.AudioContext){
+  // Music closes its context after the last note. Keep taps independent.
+  let effects
+  let enabled=true
+  const toggle=document.createElement('button')
+  toggle.style.cssText='margin-left:auto;border:2px solid;border-radius:50%;width:42px;height:42px;background:#fffcf2;flex-shrink:0'
+  music.before(toggle)
+  function renderEffects(){
+    toggle.title=enabled?'Mute click sounds':'Enable click sounds'
+    toggle.setAttribute('aria-label','Click sounds')
+    toggle.setAttribute('aria-pressed',String(enabled))
+    toggle.innerHTML=`<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="${enabled?'M16 9q3 3 0 6M19 6q6 6 0 12':'M16 9l6 6m0-6-6 6'}"/></svg>`
+  }
+  renderEffects()
+  toggle.onclick=()=>{
+    enabled=!enabled
+    if(!enabled){
+      effects?.close()
+      effects=null
+    }
+    renderEffects()
+  }
+  document.addEventListener('click',async event=>{
+    if(!enabled) return
+    const button=event.target.closest('button')
+    const notes=button===el('openWish') || button===el('more')
+      ? [659,831,988] : [button?.dataset.photo!==undefined ? 880 : 620]
+    const ctx=effects ??= new AudioContext()
+    if(ctx.state!=='running'){
+      try { await ctx.resume() } catch { return }
+    }
+    if(ctx!==effects || !enabled) return
+    const now=ctx.currentTime
+    notes.forEach((pitch,i)=>{
+      const tone=ctx.createOscillator()
+      const volume=ctx.createGain()
+      const t=now+i*.066
+      const end=t+(notes.length===1 ? .085 : .18)
+      tone.frequency.setValueAtTime(pitch,t)
+      if(notes.length===1) tone.frequency.exponentialRampToValueAtTime(pitch*.55,end)
+      volume.gain.setValueAtTime(0,t)
+      volume.gain.linearRampToValueAtTime(.085,t+.005)
+      volume.gain.exponentialRampToValueAtTime(.0001,end)
+      tone.connect(volume).connect(ctx.destination)
+      tone.start(t)
+      tone.stop(end)
+    })
+  })
+}
